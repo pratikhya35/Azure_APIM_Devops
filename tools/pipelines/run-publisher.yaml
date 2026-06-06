@@ -40,18 +40,18 @@ stages:
               API_MANAGEMENT_SERVICE_NAME : $(APIM_NAME)
               ENVIRONMENT: "Dev"
               COMMIT_ID: ${{ parameters.COMMIT_ID }}
-  - stage: push_changes_to_Prod_APIM
-    displayName: Push changes to Prod APIM
+  - stage: push_changes_to_QA_APIM
+    displayName: Push changes to QA APIM
     jobs:
-      - deployment: push_changes_to_Prod_APIM
-        displayName: Push changes to Prod APIM
+      - deployment: push_changes_to_QA_APIM
+        displayName: Push changes to QA APIM
         variables:
-          #setting the testSecretValue to the prod resource group name as an example
-          testSecretValue: $(RESOURCE_GROUP_NAME_Prod)
+          #setting the testSecretValue to the QA resource group name as an example
+          testSecretValue: $(RESOURCE_GROUP_NAME_QA)
         pool:
           vmImage: ubuntu-latest
         # creates an environment if it doesn't exist
-        environment: 'Prod'
+        environment: 'QA'
         strategy:
           # default deployment strategy, more coming...
           runOnce:
@@ -60,8 +60,8 @@ stages:
                  - template: run-publisher-with-env.yaml
                    parameters:
                      API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH: ${{ parameters.API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH }}
-                     RESOURCE_GROUP_NAME : $(RESOURCE_GROUP_NAME_Prod)
-                     CONFIGURATION_YAML_PATH:  $(Build.SourcesDirectory)/configuration.prod.yaml
-                     ENVIRONMENT: "Prod"
+                     RESOURCE_GROUP_NAME : $(RESOURCE_GROUP_NAME_QA)
+                     CONFIGURATION_YAML_PATH:  $(Build.SourcesDirectory)/configuration.qa.yaml
+                     ENVIRONMENT: "QA"
                      COMMIT_ID: ${{ parameters.COMMIT_ID }}
               
