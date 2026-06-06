@@ -1,8 +1,0 @@
-{
-  "properties": {
-    "scope": "/products/unlimited",
-    "allowTracing": false,
-    "ownerId": "/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg_APIM_Dev/providers/Microsoft.ApiManagement/service/APIMDevPoc/users/1",
-    "state": "active"
-  }
-}
