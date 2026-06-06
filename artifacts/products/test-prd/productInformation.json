@@ -3,7 +3,7 @@
     "displayName": "TEST_PRD",
     "description": "TEST_Product",
     "approvalRequired": false,
-    "state": "notPublished",
+    "state": "published",
     "subscriptionRequired": true
   }
 }
