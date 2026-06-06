@@ -4,3 +4,7 @@ loggers:
 diagnostics:
 backends:
 apis:
+overrides:
+  subscriptions:
+    - name: "*"
+      action: omit
