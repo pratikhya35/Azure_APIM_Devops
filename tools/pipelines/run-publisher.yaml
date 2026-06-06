@@ -68,7 +68,6 @@ stages:
   - stage: push_changes_to_PROD_APIM
     displayName: Push changes to PROD APIM
     variables:
-      SERVICE_CONNECTION_NAME: $(SERVICE_CONNECTION_NAME_PROD)
       testSecretValue: $(RESOURCE_GROUP_NAME_PROD)
     jobs:
       - deployment: push_changes_to_PROD_APIM
