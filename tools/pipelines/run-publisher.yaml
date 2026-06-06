@@ -27,8 +27,6 @@ variables:
 stages:
   - stage: push_changes_to_Dev_APIM
     displayName: Push changes to Dev APIM
-    variables:
-      SERVICE_CONNECTION_NAME: $(SERVICE_CONNECTION_NAME)
     jobs:
       - job: push_changes_to_Dev_APIM
         displayName: Push changes to Dev APIM
