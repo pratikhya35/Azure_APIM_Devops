@@ -1,0 +1,6 @@
+apimServiceName: APIMQAPoc
+namedValues:
+loggers:
+diagnostics:
+backends:
+apis:
