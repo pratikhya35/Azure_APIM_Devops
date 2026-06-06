@@ -44,7 +44,7 @@ stages:
   - stage: push_changes_to_QA_APIM
     displayName: Push changes to QA APIM
     variables:
-      SERVICE_CONNECTION_NAME: $(SERVICE_CONNECTION_NAME_QA)
+      
       testSecretValue: $(RESOURCE_GROUP_NAME_QA)
     jobs:
       - deployment: push_changes_to_QA_APIM
