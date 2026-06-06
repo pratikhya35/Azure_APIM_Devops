@@ -27,6 +27,8 @@ variables:
 stages:
   - stage: push_changes_to_Dev_APIM
     displayName: Push changes to Dev APIM
+    variables:
+      SERVICE_CONNECTION_NAME: $(SERVICE_CONNECTION_NAME)
     jobs:
       - job: push_changes_to_Dev_APIM
         displayName: Push changes to Dev APIM
@@ -36,61 +38,55 @@ stages:
           - template: run-publisher-with-env.yaml
             parameters:
               API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH: ${{ parameters.API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH }}
-              RESOURCE_GROUP_NAME : $(RESOURCE_GROUP_NAME)
-              API_MANAGEMENT_SERVICE_NAME : $(APIM_NAME)
-              SERVICE_CONNECTION_NAME: $(SERVICE_CONNECTION_NAME) 
+              RESOURCE_GROUP_NAME: $(RESOURCE_GROUP_NAME)
+              API_MANAGEMENT_SERVICE_NAME: $(APIM_NAME)
               ENVIRONMENT: "Dev"
               COMMIT_ID: ${{ parameters.COMMIT_ID }}
+
   - stage: push_changes_to_QA_APIM
     displayName: Push changes to QA APIM
+    variables:
+      SERVICE_CONNECTION_NAME: $(SERVICE_CONNECTION_NAME_QA)
+      testSecretValue: $(RESOURCE_GROUP_NAME_QA)
     jobs:
       - deployment: push_changes_to_QA_APIM
         displayName: Push changes to QA APIM
-        variables:
-          #setting the testSecretValue to the QA resource group name as an example
-          testSecretValue: $(RESOURCE_GROUP_NAME_QA)
         pool:
           vmImage: ubuntu-latest
-        # creates an environment if it doesn't exist
         environment: 'QA'
         strategy:
-          # default deployment strategy, more coming...
           runOnce:
             deploy:
-               steps:
-                 - template: run-publisher-with-env.yaml
-                   parameters:
-                     API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH: ${{ parameters.API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH }}
-                     RESOURCE_GROUP_NAME : $(RESOURCE_GROUP_NAME_QA)
-                     API_MANAGEMENT_SERVICE_NAME : $(APIM_NAME_QA)
-                     SERVICE_CONNECTION_NAME: $(SERVICE_CONNECTION_NAME_QA)
-                     CONFIGURATION_YAML_PATH:  $(Build.SourcesDirectory)/configuration.qa.yaml
-                     ENVIRONMENT: "QA"
-                     COMMIT_ID: ${{ parameters.COMMIT_ID }}
+              steps:
+                - template: run-publisher-with-env.yaml
+                  parameters:
+                    API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH: ${{ parameters.API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH }}
+                    RESOURCE_GROUP_NAME: $(RESOURCE_GROUP_NAME_QA)
+                    API_MANAGEMENT_SERVICE_NAME: $(APIM_NAME_QA)
+                    CONFIGURATION_YAML_PATH: $(Build.SourcesDirectory)/configuration.qa.yaml
+                    ENVIRONMENT: "QA"
+                    COMMIT_ID: ${{ parameters.COMMIT_ID }}
+
   - stage: push_changes_to_PROD_APIM
     displayName: Push changes to PROD APIM
+    variables:
+      SERVICE_CONNECTION_NAME: $(SERVICE_CONNECTION_NAME_PROD)
+      testSecretValue: $(RESOURCE_GROUP_NAME_PROD)
     jobs:
       - deployment: push_changes_to_PROD_APIM
         displayName: Push changes to PROD APIM
-        variables:
-          #setting the testSecretValue to the PROD resource group name as an example
-          testSecretValue: $(RESOURCE_GROUP_NAME_PROD)
         pool:
           vmImage: ubuntu-latest
-        # creates an environment if it doesn't exist
         environment: 'Prod'
         strategy:
-          # default deployment strategy, more coming...
           runOnce:
             deploy:
-               steps:
-                 - template: run-publisher-with-env.yaml
-                   parameters:
-                     API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH: ${{ parameters.API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH }}
-                     RESOURCE_GROUP_NAME : $(RESOURCE_GROUP_NAME_PROD)
-                     API_MANAGEMENT_SERVICE_NAME : $(APIM_NAME_PROD)
-                     SERVICE_CONNECTION_NAME: $(SERVICE_CONNECTION_NAME_PROD)
-                     CONFIGURATION_YAML_PATH:  $(Build.SourcesDirectory)/configuration.prod.yaml
-                     ENVIRONMENT: "prod"
-                     COMMIT_ID: ${{ parameters.COMMIT_ID }}					 
-              
+              steps:
+                - template: run-publisher-with-env.yaml
+                  parameters:
+                    API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH: ${{ parameters.API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH }}
+                    RESOURCE_GROUP_NAME: $(RESOURCE_GROUP_NAME_PROD)
+                    API_MANAGEMENT_SERVICE_NAME: $(APIM_NAME_PROD)
+                    CONFIGURATION_YAML_PATH: $(Build.SourcesDirectory)/configuration.prod.yaml
+                    ENVIRONMENT: "prod"
+                    COMMIT_ID: ${{ parameters.COMMIT_ID }}
