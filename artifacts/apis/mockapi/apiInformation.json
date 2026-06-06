@@ -1,0 +1,18 @@
+{
+  "properties": {
+    "path": "mockapi",
+    "apiRevision": "1",
+    "authenticationSettings": {},
+    "displayName": "MockAPI",
+    "isCurrent": true,
+    "protocols": [
+      "https"
+    ],
+    "serviceUrl": "https://dev-apim2lgapp-poc.azure-api.net/mockresponse",
+    "subscriptionKeyParameterNames": {
+      "header": "Ocp-Apim-Subscription-Key",
+      "query": "subscription-key"
+    },
+    "subscriptionRequired": true
+  }
+}
