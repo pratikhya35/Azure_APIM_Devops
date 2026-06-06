@@ -1,0 +1,8 @@
+{
+  "properties": {
+    "displayName": "Product TEST_PRD subscription",
+    "scope": "/products/test-prd",
+    "allowTracing": false,
+    "state": "active"
+  }
+}
