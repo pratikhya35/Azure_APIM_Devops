@@ -1,0 +1,53 @@
+openapi: 3.0.1
+info:
+  title: E2EorderAPI_APIM
+  version: '1.0'
+servers:
+  - url: https://apimdevpoc.azure-api.net/postOrder
+paths:
+  /PostOrder:
+    post:
+      summary: PostOrder
+      description: PostOrder
+      operationId: postorder
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Body'
+            example:
+              OrderID: '102'
+              CustomerEmaildID: pratikhya8@gmail.com
+              Amount: 700
+      responses:
+        '200':
+          description: ''
+components:
+  schemas:
+    Order_Message:
+      type: object
+      properties:
+        OrderID:
+          type: string
+        CustomerEmaildID:
+          type: string
+        Amount:
+          type: integer
+      x-apim-schema-name: Order Message
+    Body:
+      example:
+        OrderID: '102'
+        CustomerEmaildID: pratikhya8@gmail.com
+        Amount: 700
+  securitySchemes:
+    apiKeyHeader:
+      type: apiKey
+      name: Ocp-Apim-Subscription-Key
+      in: header
+    apiKeyQuery:
+      type: apiKey
+      name: subscription-key
+      in: query
+security:
+  - apiKeyHeader: [ ]
+  - apiKeyQuery: [ ]

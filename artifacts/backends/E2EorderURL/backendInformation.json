@@ -1,0 +1,16 @@
+{
+  "properties": {
+    "credentials": {
+      "header": {},
+      "query": {}
+    },
+    "protocol": "http",
+    "resourceId": "https://management.azure.com/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-dev/providers/Microsoft.Logic/workflows/E2EOrderAPI_LgApp-dev",
+    "tls": {
+      "validateCertificateChain": true,
+      "validateCertificateName": true
+    },
+    "type": "Single",
+    "url": "https://prod-19.centralindia.logic.azure.com:443/workflows/0043f5a707c0431baccf5b2bda809700/triggers/OrderRequest/paths/invoke"
+  }
+}

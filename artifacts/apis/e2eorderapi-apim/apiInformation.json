@@ -1,0 +1,18 @@
+{
+  "properties": {
+    "path": "postOrder",
+    "apiRevision": "1",
+    "authenticationSettings": {},
+    "displayName": "E2EorderAPI_APIM",
+    "isCurrent": true,
+    "protocols": [
+      "https"
+    ],
+    "serviceUrl": "https://dev-apim2lgapp-poc.azure-api.net/postOrder",
+    "subscriptionKeyParameterNames": {
+      "header": "Ocp-Apim-Subscription-Key",
+      "query": "subscription-key"
+    },
+    "subscriptionRequired": true
+  }
+}
