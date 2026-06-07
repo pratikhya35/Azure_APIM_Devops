@@ -2,12 +2,11 @@ apimServiceName: APIMQAPoc
 namedValues:
   - name: E2EOrderSig
     properties:
-      displayName: E2EOrderSig
       value: "nGX_P3LoVHwBd0qJzdN2MK-sH_9iXIJPD_fFix26i6Q"
 loggers:
 diagnostics:
 backends:
-  - name: E2EorderAPI_APIM
+  - name: E2EorderURL
     properties:
       url: "https://prod-09.centralindia.logic.azure.com:443/workflows/c3508317261643709171e5d17d513d18/triggers/OrderRequest/paths/invoke"
       resourceId: "https://management.azure.com/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-qa/providers/Microsoft.Logic/workflows/E2EOrderAPI_LgApp-qa"
