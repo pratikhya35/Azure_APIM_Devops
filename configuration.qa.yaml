@@ -1,5 +1,9 @@
 apimServiceName: APIMQAPoc
 namedValues:
+  - name: E2EOrderSig
+    properties:
+      displayName: E2EOrderSig
+      value: "EYlXHPCa-_kXdnOHBIj0n9PAXUUoK81pYit32us9SvM"
 loggers:
 diagnostics:
 backends:
