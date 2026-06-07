@@ -16,6 +16,3 @@ overrides:
   subscriptions:
     - name: "*"
       action: omit
-  products:
-    - name: "*"
-      action: omit   
