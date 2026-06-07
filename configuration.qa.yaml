@@ -16,6 +16,6 @@ overrides:
   subscriptions:
     - name: "*"
       action: omit
-  productGroupLinks:
+  products:
     - name: "*"
-      action: omit      
+      action: omit   
