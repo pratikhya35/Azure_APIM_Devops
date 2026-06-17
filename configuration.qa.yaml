@@ -5,7 +5,7 @@ namedValues:
       value: "nGX_P3LoVHwBd0qJzdN2MK-sH_9iXIJPD_fFix26i6Q"
   - name: sig-card
     properties:
-      value: "kXaZJ9eAYs4UlirnXi3Tpu7_SksrY5LmExF4J3J3-tk"
+      value: "csvzK2w_QU3pDcf-5_AkwMBq86rTb8Z3htBA6ipo9lU"
 
 loggers:
   - name: appinsight
