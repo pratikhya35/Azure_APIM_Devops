@@ -18,14 +18,15 @@ loggers:
       isBuffered: true
 diagnostics:
 backends:
-  - name: E2EorderURL
-    properties:
-      url: "https://prod-09.centralindia.logic.azure.com:443/workflows/c3508317261643709171e5d17d513d18/triggers/OrderRequest/paths/invoke"
-      resourceId: "https://management.azure.com/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-qa/providers/Microsoft.Logic/workflows/E2EOrderAPI_LgApp-qa"
   - name: CardPaymentURL
     properties:
       url: "https://prod-04.centralindia.logic.azure.com:443/workflows/65688bc87a504bc2962b191c6b3a7757/triggers/CardPaymentRequest/paths/invoke"
       resourceId: "https://management.azure.com/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-qa/providers/Microsoft.Logic/workflows/CardpaymentLGApp-qa"
+
+  - name: E2EorderURL
+    properties:
+      url: "https://prod-09.centralindia.logic.azure.com:443/workflows/c3508317261643709171e5d17d513d18/triggers/OrderRequest/paths/invoke"
+      resourceId: "https://management.azure.com/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-qa/providers/Microsoft.Logic/workflows/E2EOrderAPI_LgApp-qa"
 
 apis:
 overrides:
