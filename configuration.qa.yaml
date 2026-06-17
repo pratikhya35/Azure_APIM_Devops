@@ -6,10 +6,16 @@ namedValues:
   - name: sig-card
     properties:
       value: "kXaZJ9eAYs4UlirnXi3Tpu7_SksrY5LmExF4J3J3-tk"
-  - name: 6a285f03463461220ca88c91       
-    properties:
-      value: "c3587440-ae81-421b-a044-07b13354c568"
+
 loggers:
+  - name: appinsight
+    properties:
+      loggerType: applicationInsights
+      description: QA application insights
+      resourceId: "/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-qa/providers/microsoft.insights/components/appinsight_qa"
+      credentials:
+        instrumentationKey: "40449620-9034-42b2-a3dd-6fd584dcd56f"
+      isBuffered: true
 diagnostics:
 backends:
   - name: E2EorderURL
