@@ -6,6 +6,9 @@ namedValues:
   - name: sig-card
     properties:
       value: "kXaZJ9eAYs4UlirnXi3Tpu7_SksrY5LmExF4J3J3-tk"
+  - name: 6a285f03463461220ca88c91       
+    properties:
+      value: "c3587440-ae81-421b-a044-07b13354c568"
 loggers:
 diagnostics:
 backends:
