@@ -1,0 +1,45 @@
+openapi: 3.0.1
+info:
+  title: Payments
+  version: '1.0'
+servers:
+  - url: https://apimdevpoc.azure-api.net/Payment
+paths:
+  /CreatePayment:
+    post:
+      summary: CreatePayment
+      description: CreatePayment
+      operationId: createpayment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Body'
+            example:
+              PaymentID: '102'
+              Amount: '200'
+              PaymentType: Card
+              Status: Initiated
+      responses:
+        '200':
+          description: ''
+components:
+  schemas:
+    Body:
+      example:
+        PaymentID: '102'
+        Amount: '200'
+        PaymentType: Card
+        Status: Initiated
+  securitySchemes:
+    apiKeyHeader:
+      type: apiKey
+      name: Ocp-Apim-Subscription-Key
+      in: header
+    apiKeyQuery:
+      type: apiKey
+      name: subscription-key
+      in: query
+security:
+  - apiKeyHeader: [ ]
+  - apiKeyQuery: [ ]

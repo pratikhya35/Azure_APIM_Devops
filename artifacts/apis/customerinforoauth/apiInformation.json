@@ -1,0 +1,18 @@
+{
+  "properties": {
+    "path": "customer/v1",
+    "apiRevision": "1",
+    "authenticationSettings": {},
+    "displayName": "CustomerInforoauth",
+    "isCurrent": true,
+    "protocols": [
+      "https"
+    ],
+    "serviceUrl": "https://dev-apim-lgapp-poc.azure-api.net/Customer/V3",
+    "subscriptionKeyParameterNames": {
+      "header": "Ocp-Apim-Subscription-Key",
+      "query": "subscription-key"
+    },
+    "subscriptionRequired": true
+  }
+}

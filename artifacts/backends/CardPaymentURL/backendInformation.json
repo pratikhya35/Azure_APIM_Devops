@@ -1,0 +1,16 @@
+{
+  "properties": {
+    "credentials": {
+      "header": {},
+      "query": {}
+    },
+    "protocol": "http",
+    "resourceId": "https://management.azure.com/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-dev/providers/Microsoft.Logic/workflows/CardpaymentLGApp-dev",
+    "tls": {
+      "validateCertificateChain": true,
+      "validateCertificateName": true
+    },
+    "type": "Single",
+    "url": "https://prod-10.centralindia.logic.azure.com:443/workflows/bd1c1a038ada4305942ce202ea9e6c91/triggers/CardPaymentRequest/paths/invoke"
+  }
+}

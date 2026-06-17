@@ -1,0 +1,50 @@
+<!--
+    - Policies are applied in the order they appear.
+    - Position <base/> inside a section to inherit policies from the outer scope.
+    - Comments within policies are not preserved.
+-->
+<!-- Add policies as children to the <inbound>, <outbound>, <backend>, and <on-error> elements -->
+<policies>
+	<!-- Throttle, authorize, validate, cache, or transform the requests -->
+	<inbound>
+		<base />
+		<rate-limit-by-key calls="50" renewal-period="60" counter-key="@(context.Request.IpAddress)" />
+		<set-variable name="certiticate" value="@(context.Request.Certificate.Thumbprint)" />
+		<!--Below is cert auth with client -->
+		<choose>
+			<when condition="@(context.Request.Certificate == null || context.Request.Certificate.Thumbprint != "55A3D3E9A3C7B12BC8A3069C72ABBE16CB713EC1")">
+				<return-response>
+					<set-status code="403" reason="Invalid client certificate" />
+				</return-response>
+			</when>
+		</choose>
+		<rewrite-uri template="/" copy-unmatched-params="true" />
+		<!--<set-backend-service backend-id="PostCustomerURL" />
+        <set-query-parameter name="api-version" exists-action="override">
+            <value>2016-10-01</value>
+        </set-query-parameter>
+        <set-query-parameter name="sp" exists-action="override">
+            <value>/triggers/PostCutomer_request/run</value>
+        </set-query-parameter>
+        <set-query-parameter name="sv" exists-action="override">
+            <value>1.0</value>
+        </set-query-parameter>
+        <set-query-parameter name="sig" exists-action="override">
+            <value>{{sig-postcustomer}}</value>
+        </set-query-parameter>-->
+	</inbound>
+	<!-- Control if and how the requests are forwarded to services  -->
+	<backend>
+		<base />
+		<!--Below is cert auth with backend 
+        <authentication-certificate certificate-id="sample-cert" />-->
+	</backend>
+	<!-- Customize the responses -->
+	<outbound>
+		<base />
+	</outbound>
+	<!-- Handle exceptions and customize error responses  -->
+	<on-error>
+		<base />
+	</on-error>
+</policies>

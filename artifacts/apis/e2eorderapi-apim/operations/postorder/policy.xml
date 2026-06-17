@@ -13,8 +13,10 @@
 			<content type="application/json" validate-as="json" action="prevent" />
 		</validate-content>
 		<rewrite-uri template="/" copy-unmatched-params="true" />
+		<set-variable name="InputRequest" value="@(context.Request.Body.As<string>(preserveContent: true))" />
+		<set-variable name="correlationId" value="@(context.Request.Headers.GetValueOrDefault("x-correlation-ID",Guid.NewGuid().ToString()))" />
 		<set-header name="x-correlation-ID" exists-action="override">
-			<value>@(Guid.NewGuid().ToString())</value>
+			<value>@((string)context.Variables["correlationId"])</value>
 		</set-header>
 		<set-backend-service backend-id="E2EorderURL" />
 		<set-query-parameter name="api-version" exists-action="override">
@@ -29,6 +31,7 @@
 		<set-query-parameter name="sig" exists-action="override">
 			<value>{{E2EOrderSig}}</value>
 		</set-query-parameter>
+		<set-variable name="Backendrequest" value="@(context.Request.Body == null ? "" : context.Request.Body.As<string>(preserveContent: true))" />
 	</inbound>
 	<!-- Control if and how the requests are forwarded to services  -->
 	<backend>
@@ -37,6 +40,17 @@
 	<!-- Customize the responses -->
 	<outbound>
 		<base />
+		<set-variable name="OutputResponse" value="@(context.Response.Body.As<string>(preserveContent: true))" />
+		<trace source="APIM Debug" severity="information">
+			<message>@{
+                return new JObject(
+                    new JProperty("TransactionId", context.Variables["correlationId"]),
+                    new JProperty("Request", context.Variables["InputRequest"]),
+                    new JProperty("Backendrequest", context.Variables["Backendrequest"]),
+                    new JProperty("Response", context.Variables["OutputResponse"])
+                    ).ToString();
+                }</message>
+		</trace>
 	</outbound>
 	<!-- Handle exceptions and customize error responses  -->
 	<on-error>

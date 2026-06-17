@@ -1,0 +1,67 @@
+openapi: 3.0.1
+info:
+  title: CustomerInfor
+  version: '1.0'
+servers:
+  - url: https://apimdevpoc.azure-api.net/Customer
+paths:
+  /GetCustomer:
+    get:
+      summary: GetCustomer
+      description: GetCustomer
+      operationId: getcustomer
+      parameters:
+        - name: CustomerID
+          in: query
+          description: Customer ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+  /PostCustomer:
+    post:
+      summary: PostCustomer
+      description: PostCustomer
+      operationId: postcustomer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Body'
+            example:
+              FName: Elisa
+              LName: Martha
+              Address: Italy
+              Organisation: UBS
+              ID: '2'
+              Phone_no: '73246788'
+              Age: '54'
+              Salary: '223345'
+      responses:
+        '200':
+          description: ''
+components:
+  schemas:
+    Body:
+      example:
+        FName: Elisa
+        LName: Martha
+        Address: Italy
+        Organisation: UBS
+        ID: '2'
+        Phone_no: '73246788'
+        Age: '54'
+        Salary: '223345'
+  securitySchemes:
+    apiKeyHeader:
+      type: apiKey
+      name: Ocp-Apim-Subscription-Key
+      in: header
+    apiKeyQuery:
+      type: apiKey
+      name: subscription-key
+      in: query
+security:
+  - apiKeyHeader: [ ]
+  - apiKeyQuery: [ ]
