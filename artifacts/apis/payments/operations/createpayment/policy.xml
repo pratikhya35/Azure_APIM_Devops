@@ -17,22 +17,22 @@
 			<value>@(context.RequestId.ToString())</value>
 		</set-header>
 		<choose>
-			<!--<when condition="@((context.Request.Body.As<JObject>(preserveContent: true)?["PaymentType"]?.ToString() ?? "") == "UPI")">
-                <set-backend-service backend-id="UPIPaymentURL" />
-                <set-method>POST</set-method>
-                <set-query-parameter name="api-version" exists-action="override">
-                    <value>2016-10-01</value>
-                </set-query-parameter>
-                <set-query-parameter name="sp" exists-action="override">
-                    <value>/triggers/UPIPaymentRequest/run</value>
-                </set-query-parameter>
-                <set-query-parameter name="sv" exists-action="override">
-                    <value>1.0</value>
-                </set-query-parameter>
-                <set-query-parameter name="sig" exists-action="override">
-                    <value>{{sig-UPI}}</value>
-                </set-query-parameter>
-            </when>-->
+			<when condition="@((context.Request.Body.As<JObject>(preserveContent: true)?["PaymentType"]?.ToString() ?? "") == "UPI")">
+				<set-backend-service backend-id="UPIPaymentURL" />
+				<set-method>POST</set-method>
+				<set-query-parameter name="api-version" exists-action="override">
+					<value>2016-10-01</value>
+				</set-query-parameter>
+				<set-query-parameter name="sp" exists-action="override">
+					<value>/triggers/UPIPaymentRequest/run</value>
+				</set-query-parameter>
+				<set-query-parameter name="sv" exists-action="override">
+					<value>1.0</value>
+				</set-query-parameter>
+				<set-query-parameter name="sig" exists-action="override">
+					<value>{{sig-UPI}}</value>
+				</set-query-parameter>
+			</when>
 			<when condition="@((context.Request.Body.As<JObject>(preserveContent: true)?["PaymentType"]?.ToString() ?? "") == "CARD")">
 				<set-backend-service backend-id="CardPaymentURL" />
 				<set-query-parameter name="api-version" exists-action="override">
