@@ -3,6 +3,9 @@ namedValues:
   - name: E2EOrderSig
     properties:
       value: "nGX_P3LoVHwBd0qJzdN2MK-sH_9iXIJPD_fFix26i6Q"
+  - name: sig-UPI
+    properties:
+      value: "nN_6fwVaC5LmpzZ8yuzpAPmPNqxRNc_wLFl-FZCxPaI"
   - name: sig-card
     properties:
       value: "csvzK2w_QU3pDcf-5_AkwMBq86rTb8Z3htBA6ipo9lU"
@@ -27,6 +30,11 @@ backends:
     properties:
       url: "https://prod-09.centralindia.logic.azure.com:443/workflows/c3508317261643709171e5d17d513d18/triggers/OrderRequest/paths/invoke"
       resourceId: "https://management.azure.com/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-qa/providers/Microsoft.Logic/workflows/E2EOrderAPI_LgApp-qa"
+
+  - name: UPIPaymentURL
+    properties:
+      url: "https://prod-22.centralindia.logic.azure.com:443/workflows/b3521091e3d249d5ad47f20bc5ea4f78/triggers/UPIPaymentRequest/paths/invoke"
+      resourceId: "https://management.azure.com/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-qa/providers/Microsoft.Logic/workflows/UPIPaymentLogicApp-qa"
 
 apis:
 overrides:
