@@ -9,7 +9,7 @@ namedValues:
       # value: "nN_6fwVaC5LmpzZ8yuzpAPmPNqxRNc_wLFl-FZCxPaI" directly defined in namespace
       keyVault:
         identityClientId: ffd8f665-65c1-4f81-bcbe-85140b2ed85a # manageidentity of QA APIM search in AD to get AppID
-        secretIdentifier: https://keyvaultcertiapim.vault.azure.net/secrets/sig-UPI/3bf562a7f9ef44b6959a931468d5b1a1     #from dev keyvalut
+        secretIdentifier: https://keyvaultqapoc.vault.azure.net/secrets/sig-UPI/3971f3b3d4c14d5a8f35b9bb41e2d574    #from QA keyvalut secret
   - name: sig-card
     properties:
       value: "csvzK2w_QU3pDcf-5_AkwMBq86rTb8Z3htBA6ipo9lU"
