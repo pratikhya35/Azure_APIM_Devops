@@ -9,7 +9,7 @@ namedValues:
       # value: "nN_6fwVaC5LmpzZ8yuzpAPmPNqxRNc_wLFl-FZCxPaI" directly defined in namespace
       keyVault:
         identityClientId: dfb960e9-c289-4c09-9755-33c7cadfd50b # manageidentity of QA APIM
-        secretIdentifier: 3bf562a7f9ef44b6959a931468d5b1a1     #from dev keyvalut
+        secretIdentifier: https://keyvaultcertiapim.vault.azure.net/secrets/sig-UPI/3bf562a7f9ef44b6959a931468d5b1a1     #from dev keyvalut
   - name: sig-card
     properties:
       value: "csvzK2w_QU3pDcf-5_AkwMBq86rTb8Z3htBA6ipo9lU"
