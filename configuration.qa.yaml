@@ -8,7 +8,7 @@ namedValues:
       displayName: sig-UPI
       # value: "nN_6fwVaC5LmpzZ8yuzpAPmPNqxRNc_wLFl-FZCxPaI" directly defined in namespace
       keyVault:
-        identityClientId: dfb960e9-c289-4c09-9755-33c7cadfd50b # manageidentity of QA APIM
+        identityClientId: ffd8f665-65c1-4f81-bcbe-85140b2ed85a # manageidentity of QA APIM search in AD to get AppID
         secretIdentifier: https://keyvaultcertiapim.vault.azure.net/secrets/sig-UPI/3bf562a7f9ef44b6959a931468d5b1a1     #from dev keyvalut
   - name: sig-card
     properties:
