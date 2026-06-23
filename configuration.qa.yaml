@@ -5,19 +5,24 @@ namedValues:
       value: "nGX_P3LoVHwBd0qJzdN2MK-sH_9iXIJPD_fFix26i6Q"
   - name: sig-UPI
     properties:
-      value: "nN_6fwVaC5LmpzZ8yuzpAPmPNqxRNc_wLFl-FZCxPaI"
+      displayName: sig-UPI
+      # value: "nN_6fwVaC5LmpzZ8yuzpAPmPNqxRNc_wLFl-FZCxPaI" directly defined in namespace
+      keyVault:
+        identityClientId: dfb960e9-c289-4c09-9755-33c7cadfd50b # manageidentity of QA APIM
+        secretIdentifier: 3bf562a7f9ef44b6959a931468d5b1a1     #from dev keyvalut
   - name: sig-card
     properties:
       value: "csvzK2w_QU3pDcf-5_AkwMBq86rTb8Z3htBA6ipo9lU"
 
 loggers:
-  - name: appinsight
+  - name: appinsight #dev app insight name
     properties:
       loggerType: applicationInsights
       description: QA application insights
       resourceId: "/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-qa/providers/microsoft.insights/components/appinsight_qa"
+      #resourceId: "/subscriptions/{azure qa subscriptionID}/resourceGroups/{rg-logicapp-qa nm}/providers/microsoft.insights/components/{appinsight name for qa}"
       credentials:
-        instrumentationKey: "40449620-9034-42b2-a3dd-6fd584dcd56f"
+        instrumentationKey: "40449620-9034-42b2-a3dd-6fd584dcd56f" #Instrumentation key for QA app insight
       isBuffered: true
 diagnostics:
 backends:
@@ -31,10 +36,11 @@ backends:
       url: "https://prod-09.centralindia.logic.azure.com:443/workflows/c3508317261643709171e5d17d513d18/triggers/OrderRequest/paths/invoke"
       resourceId: "https://management.azure.com/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-qa/providers/Microsoft.Logic/workflows/E2EOrderAPI_LgApp-qa"
 
-  - name: UPIPaymentURL
+  - name: UPIPaymentURL #backendurl defined in Dev APIM
     properties:
-      url: "https://prod-22.centralindia.logic.azure.com:443/workflows/b3521091e3d249d5ad47f20bc5ea4f78/triggers/UPIPaymentRequest/paths/invoke"
+      url: "https://prod-22.centralindia.logic.azure.com:443/workflows/b3521091e3d249d5ad47f20bc5ea4f78/triggers/UPIPaymentRequest/paths/invoke" #QA URL for logic app
       resourceId: "https://management.azure.com/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-qa/providers/Microsoft.Logic/workflows/UPIPaymentLogicApp-qa"
+      #resourceId: "https://management.azure.com/subscriptions/{azure subscription ID for qa}/resourceGroups/{rg-logicapp-qa name}/providers/Microsoft.Logic/workflows/{QALogicAppname}"
 
 apis:
 overrides:
