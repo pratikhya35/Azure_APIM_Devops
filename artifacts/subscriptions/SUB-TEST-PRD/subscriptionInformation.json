@@ -2,7 +2,7 @@
   "properties": {
     "displayName": "Product TEST_PRD subscription",
     "scope": "/products/test-prd",
-    "allowTracing": true,
+    "allowTracing": false,
     "state": "active"
   }
 }

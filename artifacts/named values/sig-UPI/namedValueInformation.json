@@ -1,8 +1,10 @@
 {
   "properties": {
     "displayName": "sig-UPI",
-    "secret": false,
-    "tags": [],
-    "value": "V3RVDxnGMLDVEs63YinoGHMcpCyVTJSbqPs6PUsB9Ko"
+    "keyVault": {
+      "secretIdentifier": "https://keyvaultcertiapim.vault.azure.net/secrets/sig-UPI"
+    },
+    "secret": true,
+    "tags": []
   }
 }
