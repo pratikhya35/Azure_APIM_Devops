@@ -15,12 +15,12 @@ namedValues:
       value: "csvzK2w_QU3pDcf-5_AkwMBq86rTb8Z3htBA6ipo9lU"
 
 loggers:
-  - name: appinsight #dev app insight name
+  - name: appinsight # app insight name in dev APIM
     properties:
       loggerType: applicationInsights
       description: QA application insights
       resourceId: "/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-qa/providers/microsoft.insights/components/appinsight_qa"
-      #resourceId: "/subscriptions/{azure qa subscriptionID}/resourceGroups/{rg-logicapp-qa nm}/providers/microsoft.insights/components/{appinsight name for qa}"
+      #resourceId: "/subscriptions/{azure qa subscriptionID}/resourceGroups/{rg-appinight-qa nm}/providers/microsoft.insights/components/{appinsight name for qa}"
       credentials:
         instrumentationKey: "40449620-9034-42b2-a3dd-6fd584dcd56f" #Instrumentation key for QA app insight
       isBuffered: true
