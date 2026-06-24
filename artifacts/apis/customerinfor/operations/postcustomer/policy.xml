@@ -12,7 +12,9 @@
 		<set-variable name="certiticate" value="@(context.Request.Certificate.Thumbprint)" />
 		<!--Below is cert auth with client -->
 		<choose>
-			<when condition="@(context.Request.Certificate == null || context.Request.Certificate.Thumbprint != "55A3D3E9A3C7B12BC8A3069C72ABBE16CB713EC1")">
+			<!--<when condition="@(context.Request.Certificate == null || context.Request.Certificate.Thumbprint != "55A3D3E9A3C7B12BC8A3069C72ABBE16CB713EC1")">-->
+			<when condition="@(context.Request.Certificate == null || 
+                                context.Request.Certificate.Thumbprint != context.Deployment.Certificates["client-cert-kv"].Thumbprint)">
 				<return-response>
 					<set-status code="403" reason="Invalid client certificate" />
 				</return-response>
