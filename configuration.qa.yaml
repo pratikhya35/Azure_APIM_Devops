@@ -30,7 +30,13 @@ loggers:
       credentials:
         instrumentationKey: "40449620-9034-42b2-a3dd-6fd584dcd56f" #Instrumentation key for QA app insight
       isBuffered: true
+
 diagnostics:
+  - name: applicationinsights
+    properties:
+      verbosity: Error
+      loggerId: "/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg_APIM_QA/providers/Microsoft.ApiManagement/service/APIMQAPoc/loggers/appinsight_qa"
+
 backends:
   - name: CardPaymentURL
     properties:
