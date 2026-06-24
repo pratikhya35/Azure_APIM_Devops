@@ -18,7 +18,6 @@ certificates:
   - name: client-cert-kv
     properties:
       keyVault:
-        identityClientId: ffd8f665-65c1-4f81-bcbe-85140b2ed85a  # manageidentity of QA APIM search in AD to get AppID
         secretIdentifier: https://keyvaultqapoc.vault.azure.net/certificates/client-cert-qa  # QA KV cert URL
 
 loggers:
