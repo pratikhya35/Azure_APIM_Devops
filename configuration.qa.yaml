@@ -14,6 +14,13 @@ namedValues:
     properties:
       value: "csvzK2w_QU3pDcf-5_AkwMBq86rTb8Z3htBA6ipo9lU"
 
+certificates:
+  - name: client-cert-kv
+    properties:
+      keyVault:
+        identityClientId: ffd8f665-65c1-4f81-bcbe-85140b2ed85a  # manageidentity of QA APIM search in AD to get AppID
+        secretIdentifier: https://keyvaultqapoc.vault.azure.net/certificates/client-cert-qa/5258099dba744faebbd186455d9377ea  # QA KV cert URL
+
 loggers:
   - name: appinsight # app insight name in dev APIM
     properties:
