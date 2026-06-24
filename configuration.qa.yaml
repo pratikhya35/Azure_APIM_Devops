@@ -35,7 +35,7 @@ diagnostics:
   - name: applicationinsights
     properties:
       verbosity: Error
-      loggerId: "/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg_APIM_QA/providers/Microsoft.ApiManagement/service/APIMQAPoc/loggers/appinsight_qa"
+      loggerId: "/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg_APIM_QA/providers/Microsoft.ApiManagement/service/APIMQAPoc/loggers/appinsight"
 
 backends:
   - name: CardPaymentURL
