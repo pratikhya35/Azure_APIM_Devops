@@ -9,10 +9,13 @@
 	<inbound>
 		<base />
 		<rate-limit-by-key calls="50" renewal-period="60" counter-key="@(context.Request.IpAddress)" />
-		<set-variable name="certiticate" value="@(context.Request.Certificate.Thumbprint)" />
+		<set-variable name="client-certiticate" value="@(context.Request.Certificate.Thumbprint)" />
+		<set-variable name="install-certiticate" value="@(string.Join(", ", context.Deployment.Certificates.Keys))" />
 		<!--Below is cert auth with client -->
 		<choose>
-			<when condition="@(context.Request.Certificate == null || context.Request.Certificate.Thumbprint != "55A3D3E9A3C7B12BC8A3069C72ABBE16CB713EC1")">
+			<!--<when condition="@(context.Request.Certificate == null || context.Request.Certificate.Thumbprint != "55A3D3E9A3C7B12BC8A3069C72ABBE16CB713EC1")">-->
+			<when condition="@(context.Request.Certificate == null ||
+                                !context.Deployment.Certificates.Any(c =>c.Value.Thumbprint == context.Request.Certificate.Thumbprint))">
 				<return-response>
 					<set-status code="403" reason="Invalid client certificate" />
 				</return-response>
