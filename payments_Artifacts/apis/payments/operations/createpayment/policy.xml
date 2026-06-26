@@ -1,0 +1,101 @@
+<!--
+    - Policies are applied in the order they appear.
+    - Position <base/> inside a section to inherit policies from the outer scope.
+    - Comments within policies are not preserved.
+-->
+<!-- Add policies as children to the <inbound>, <outbound>, <backend>, and <on-error> elements -->
+<policies>
+	<!-- Throttle, authorize, validate, cache, or transform the requests -->
+	<inbound>
+		<base />
+		<validate-content unspecified-content-type-action="prevent" max-size="128" size-exceeded-action="prevent" errors-variable-name="ContentType">
+			<content type="application/json" validate-as="json" action="prevent" />
+		</validate-content>
+		<set-variable name="InputRequest" value="@(context.Request.Body.As<string>(preserveContent: true))" />
+		<rewrite-uri template="/" copy-unmatched-params="true" />
+		<set-header name="x-correlation-id" exists-action="override">
+			<value>@(context.RequestId.ToString())</value>
+		</set-header>
+		<choose>
+			<when condition="@((context.Request.Body.As<JObject>(preserveContent: true)?["PaymentType"]?.ToString() ?? "") == "UPI")">
+				<set-backend-service backend-id="UPIPaymentURL" />
+				<set-method>POST</set-method>
+				<set-query-parameter name="api-version" exists-action="override">
+					<value>2016-10-01</value>
+				</set-query-parameter>
+				<set-query-parameter name="sp" exists-action="override">
+					<value>/triggers/UPIPaymentRequest/run</value>
+				</set-query-parameter>
+				<set-query-parameter name="sv" exists-action="override">
+					<value>1.0</value>
+				</set-query-parameter>
+				<set-query-parameter name="sig" exists-action="override">
+					<value>{{sig-UPI}}</value>
+				</set-query-parameter>
+			</when>
+			<when condition="@((context.Request.Body.As<JObject>(preserveContent: true)?["PaymentType"]?.ToString() ?? "") == "CARD")">
+				<set-backend-service backend-id="CardPaymentURL" />
+				<set-query-parameter name="api-version" exists-action="override">
+					<value>2016-10-01</value>
+				</set-query-parameter>
+				<set-query-parameter name="sp" exists-action="override">
+					<value>/triggers/CardPaymentRequest/run</value>
+				</set-query-parameter>
+				<set-query-parameter name="sv" exists-action="override">
+					<value>1.0</value>
+				</set-query-parameter>
+				<set-query-parameter name="sig" exists-action="override">
+					<value>{{sig-card}}</value>
+				</set-query-parameter>
+			</when>
+			<otherwise>
+				<return-response>
+					<set-status code="400" />
+					<set-body>{"Message":"Invalid payment type"}</set-body>
+				</return-response>
+			</otherwise>
+		</choose>
+		<set-variable name="Backendrequest" value="@(context.Request.Body == null ? "" : context.Request.Body.As<string>(preserveContent: true))" />
+	</inbound>
+	<!-- Control if and how the requests are forwarded to services  -->
+	<backend>
+		<forward-request timeout="50" />
+	</backend>
+	<!-- Customize the responses -->
+	<outbound>
+		<base />
+		<set-variable name="OutputResponse" value="@(context.Response.Body.As<string>(preserveContent: true))" />
+		<trace source="APIM Debug">
+			<message>@{
+                return new JObject(
+                    new JProperty("Request", context.Variables["InputRequest"]),
+                    new JProperty("Backendrequest", context.Variables["Backendrequest"]),
+                    new JProperty("Response", context.Variables["OutputResponse"])
+                    ).ToString();
+                }</message>
+		</trace>
+	</outbound>
+	<!-- Handle exceptions and customize error responses  -->
+	<on-error>
+		<base />
+		<choose>
+			<when condition="@(context.Variables.ContainsKey("ContentType"))">
+				<return-response>
+					<set-status code="400" reason="Bad Request" />
+					<set-body>{
+                            "Message":"Invalid Content type"
+                                }</set-body>
+				</return-response>
+			</when>
+			<when condition="@(context.LastError.Message.Contains("timeout"))">
+				<return-response>
+					<set-status code="504" reason="TimeOut" />
+					<set-body>{
+                            "Message":"backend service did not responsed with in time"
+                                }</set-body>
+				</return-response>
+			</when>
+			<otherwise />
+		</choose>
+	</on-error>
+</policies>
