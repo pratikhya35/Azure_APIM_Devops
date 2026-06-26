@@ -1,0 +1,9 @@
+{
+  "properties": {
+    "displayName": "TEST_PRD",
+    "description": "TEST_Product",
+    "approvalRequired": false,
+    "state": "published",
+    "subscriptionRequired": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "properties": {
+    "loggerType": "applicationInsights",
+    "credentials": {
+      "instrumentationKey": "{{Logger-Credentials--6a285f03463461220ca88c91}}"
+    },
+    "isBuffered": true,
+    "resourceId": "/subscriptions/c3587440-ae81-421b-a044-07b13354c568/resourceGroups/rg-logicapp-dev/providers/microsoft.insights/components/appInsight"
+  }
+}

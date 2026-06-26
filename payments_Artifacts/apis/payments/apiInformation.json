@@ -1,0 +1,18 @@
+{
+  "properties": {
+    "path": "Payment",
+    "apiRevision": "1",
+    "authenticationSettings": {},
+    "displayName": "Payments",
+    "isCurrent": true,
+    "protocols": [
+      "https"
+    ],
+    "serviceUrl": "https://dev-apim2lgapp-poc.azure-api.net/Payment",
+    "subscriptionKeyParameterNames": {
+      "header": "Ocp-Apim-Subscription-Key",
+      "query": "subscription-key"
+    },
+    "subscriptionRequired": true
+  }
+}
